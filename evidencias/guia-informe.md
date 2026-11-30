@@ -12,10 +12,11 @@
 
 ## Repositorios
 
-- **Frontend:** [PENDIENTE: agregar la URL real de GitHub]
-- **Backend:** [PENDIENTE: agregar la URL real de GitHub]
+- **Repositorio del proyecto:** [MoyolemaEstiven/Proyecto-DAWA](https://github.com/MoyolemaEstiven/Proyecto-DAWA)
+- **Frontend Angular:** [carpeta frontend](https://github.com/MoyolemaEstiven/Proyecto-DAWA/tree/main/frontend/gestion-cursos-angular)
+- **Backend ASP.NET Core:** [carpeta backend](https://github.com/MoyolemaEstiven/Proyecto-DAWA/tree/main/backend/GestionCursosAPI)
 
-No se han creado ni publicado repositorios remotos.
+El frontend y el backend se entregan en un único repositorio, organizados en carpetas separadas.
 
 ## 1. Introducción
 
@@ -105,5 +106,4 @@ La ejecución de Newman permitió comprobar las operaciones CRUD y los casos de 
 
 ## Pendiente antes de la entrega final
 
-- Reemplazar los dos marcadores de GitHub por las URLs reales de los repositorios.
 - Revisar el formato y agregar cualquier requisito institucional de portada que indique el docente.

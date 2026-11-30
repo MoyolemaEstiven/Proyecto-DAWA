@@ -4,6 +4,7 @@ Proyecto académico compuesto por dos aplicaciones independientes:
 
 - **Frontend:** Angular 21, lista local de cursos y formulario de registro.
 - **Backend:** ASP.NET Core Web API con .NET 8 y lista Singleton en memoria.
+- **Repositorio:** [MoyolemaEstiven/Proyecto-DAWA](https://github.com/MoyolemaEstiven/Proyecto-DAWA)
 
 Por requisito del documento académico, el frontend no consume la API. No se utilizan bases de datos ni Entity Framework Core. La API conserva sus datos solo mientras permanece en ejecución.
 
@@ -80,4 +81,4 @@ evidencias/
   newman-results.json
 ```
 
-El PDF borrador está en `evidencias\borrador-informe-sistema-gestion-cursos.pdf` y su fuente editable en `evidencias\guia-informe.md`. Las capturas reales y el reporte de Newman ya están incluidos; antes de la entrega final se deben agregar los enlaces reales de GitHub.
+El informe PDF está en `evidencias\borrador-informe-sistema-gestion-cursos.pdf` y su fuente editable en `evidencias\guia-informe.md`. Las capturas reales, el reporte de Newman y los enlaces a las carpetas frontend/backend en GitHub están incluidos.
