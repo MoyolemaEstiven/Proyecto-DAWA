@@ -71,14 +71,14 @@ frontend/
     src/app/components/
     src/app/models/
 evidencias/
-  borrador-informe-sistema-gestion-cursos.pdf
+  informe-sistema-gestion-cursos.pdf
   captura-frontend-inicial.png
   captura-validacion-formulario.png
   captura-registro-curso.png
   captura-swagger.png
   Gestion de Cursos API.postman_collection.json
-  guia-informe.md
+  informe-sistema-gestion-cursos.md
   newman-results.json
 ```
 
-El informe PDF está en `evidencias\borrador-informe-sistema-gestion-cursos.pdf` y su fuente editable en `evidencias\guia-informe.md`. Las capturas reales, el reporte de Newman y los enlaces a las carpetas frontend/backend en GitHub están incluidos.
+El informe final está en `evidencias\informe-sistema-gestion-cursos.pdf` y su fuente editable en `evidencias\informe-sistema-gestion-cursos.md`. Las capturas reales, el reporte de Newman y los enlaces a las carpetas frontend/backend en GitHub están incluidos.

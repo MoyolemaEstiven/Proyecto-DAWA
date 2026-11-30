@@ -1,4 +1,4 @@
-# Borrador del informe académico
+# Informe académico
 
 ## Portada
 
@@ -9,6 +9,7 @@
 **Estudiante:** Moyolema Cayambe Estiven  
 **Docente:** JOEL ALEJANDRO BARBA SALAZAR  
 **Fecha:** 29 de noviembre de 2026  
+**Proyecto:** Sistema de Gestión de Cursos  
 
 ## Repositorios
 
@@ -90,7 +91,58 @@ El reporte JSON de Newman respalda las pruebas automatizadas; no se presenta com
 
 ## 8. Fragmentos de código relevantes
 
-Los archivos principales para documentar son:
+El modelo declara sus campos y valida los nombres obligatorios:
+
+```csharp
+public int Id { get; set; }
+
+[Required(ErrorMessage = "El nombre del curso es obligatorio.")]
+public string Nombre { get; set; } = string.Empty;
+
+[Required(ErrorMessage = "El nombre del docente es obligatorio.")]
+public string Docente { get; set; } = string.Empty;
+
+public bool Activo { get; set; }
+```
+
+El servicio crea el curso y asigna el identificador:
+
+```csharp
+var nuevoCurso = new Curso
+{
+    Id = siguienteId++,
+    Nombre = curso.Nombre.Trim(),
+    Docente = curso.Docente.Trim(),
+    Activo = curso.Activo
+};
+
+cursos.Add(nuevoCurso);
+```
+
+El controlador responde `404 Not Found` o `200 OK` al consultar por ID:
+
+```csharp
+[HttpGet("{id:int}")]
+public ActionResult<Curso> ObtenerPorId(int id)
+{
+    var curso = cursoService.ObtenerPorId(id);
+    return curso is null ? NotFound() : Ok(curso);
+}
+```
+
+El frontend evidencia las directivas y enlaces de Angular requeridos:
+
+```html
+<tr *ngFor="let curso of cursos">
+  <td>{{ curso.id }}</td>
+  <td>{{ curso.nombre }}</td>
+</tr>
+
+[(ngModel)]="nuevoCurso.nombre"
+(click)="registrarCurso()"
+```
+
+El código completo se encuentra en:
 
 - Modelo: `backend/GestionCursosAPI/Models/Curso.cs`.
 - Gestión de lista e IDs: `backend/GestionCursosAPI/Services/CursoService.cs`.
@@ -104,6 +156,8 @@ El desarrollo permitió aplicar la organización por componentes de Angular, el 
 
 La ejecución de Newman permitió comprobar las operaciones CRUD y los casos de error de la API. Como decisión del alcance académico, el frontend y el backend permanecen independientes; la lista de la API se almacena solo en memoria y se reinicia al detener el proceso.
 
-## Pendiente antes de la entrega final
+## Material entregado
 
-- Revisar el formato y agregar cualquier requisito institucional de portada que indique el docente.
+- Código fuente del frontend y backend en el repositorio GitHub enlazado.
+- Colección de Newman, reporte de resultados y capturas reales en la carpeta `evidencias`.
+- Este informe en formato Markdown y PDF.
