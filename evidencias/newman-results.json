@@ -1,0 +1,1864 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "f46bb122-63ce-45c5-9187-7bebf6dff769"
+    },
+    "item": [
+      {
+        "id": "6f184eec-80dd-4f13-816b-9920f33aee35",
+        "name": "1. Obtener todos los cursos",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "7ad8435c-88dc-4713-866b-4f8487b14468",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 200 y contiene al menos tres cursos', function () {",
+                "    pm.response.to.have.status(200);",
+                "    pm.expect(pm.response.json().length).to.be.at.least(3);",
+                "});"
+              ],
+              "_lastExecutionId": "716e841d-ae9c-4675-9851-cf0e37caf966"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d52cbdf0-1825-49d4-bee1-017c5baca295",
+        "name": "2. Obtener curso por ID",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a06ccddc-7561-4b4c-bf43-06e1442c5f53",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 200 con el curso solicitado', function () {",
+                "    pm.response.to.have.status(200);",
+                "    pm.expect(pm.response.json().id).to.eql(1);",
+                "});"
+              ],
+              "_lastExecutionId": "2b776fa2-ace4-4e03-b76e-0f1ed0212d4b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dcdcf475-00da-446f-83f3-474c0c92685c",
+        "name": "3. Registrar un curso",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"nombre\": \"Desarrollo Web\",\n  \"docente\": \"Juan Perez\",\n  \"activo\": true\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4c9a2712-6f8f-47d0-b340-89c47779f7d6",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 201 y asigna un ID', function () {",
+                "    pm.response.to.have.status(201);",
+                "    const curso = pm.response.json();",
+                "    pm.expect(curso.id).to.be.a('number');",
+                "    pm.expect(curso.nombre).to.eql('Desarrollo Web');",
+                "    pm.collectionVariables.set('cursoCreadoId', curso.id);",
+                "});"
+              ],
+              "_lastExecutionId": "ed56fdb4-afaa-471e-866f-bf5e1590ffe2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "09ad7e23-09fe-4f29-b47c-13df49479068",
+        "name": "4. Actualizar un curso",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Angular Avanzado\",\n  \"docente\": \"Maria Lopez\",\n  \"activo\": true\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "adef8b5d-bcbe-4dc9-b108-99ede43f51cc",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 200 con los datos actualizados', function () {",
+                "    pm.response.to.have.status(200);",
+                "    pm.expect(pm.response.json().nombre).to.eql('Angular Avanzado');",
+                "});"
+              ],
+              "_lastExecutionId": "a114faa7-69dc-4e0a-ab38-16f8bc155c10"
+            }
+          }
+        ]
+      },
+      {
+        "id": "429b2269-c4c4-4da0-8274-31e1821032d8",
+        "name": "5. Eliminar un curso",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "646d4a2f-0683-455e-8030-41726fd65b37",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 204 sin contenido', function () {",
+                "    pm.response.to.have.status(204);",
+                "});"
+              ],
+              "_lastExecutionId": "b6ab791f-7b15-4f14-8e48-b73447bd2e93"
+            }
+          }
+        ]
+      },
+      {
+        "id": "af2d461e-f46a-474d-8486-c9d8facd553f",
+        "name": "6. Confirmar que el curso eliminado no existe",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0b392c79-9fc6-4af4-a213-e0ed46360e6d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Responde 404 después de eliminar', function () {",
+                "    pm.response.to.have.status(404);",
+                "});"
+              ],
+              "_lastExecutionId": "5a442ee8-7c95-4ca9-a19f-33cd43598776"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:5080",
+        "key": "baseUrl"
+      }
+    ],
+    "info": {
+      "_postman_id": "f46bb122-63ce-45c5-9187-7bebf6dff769",
+      "name": "Gestion de Cursos API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Pruebas CRUD de la API académica de cursos, incluyendo la consulta 404 después de eliminar.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "eed4bba4-3450-4bc8-888b-493bba036857",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5082",
+        "key": "baseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "5f769ffe-f61a-4f69-ae20-2e0e3a5d4d8d",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 11.666666666666666,
+      "responseMin": 3,
+      "responseMax": 25,
+      "responseSd": 7.909207011803116,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795996341073,
+      "completed": 1795996341614
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 6,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "cb8c8a4b-e060-4ef7-ac96-1af439b305c6",
+          "httpRequestId": "f96d0bc5-1230-49d3-b216-74686bd0e077"
+        },
+        "item": {
+          "id": "6f184eec-80dd-4f13-816b-9920f33aee35",
+          "name": "1. Obtener todos los cursos",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7ad8435c-88dc-4713-866b-4f8487b14468",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 y contiene al menos tres cursos', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().length).to.be.at.least(3);",
+                  "});"
+                ],
+                "_lastExecutionId": "716e841d-ae9c-4675-9851-cf0e37caf966"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "6c91a249-123d-4f77-b18b-8569e94c8053",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "af07960d-2d7c-4caa-9687-06fad31c07e5",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:20 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              68,
+              101,
+              115,
+              97,
+              114,
+              114,
+              111,
+              108,
+              108,
+              111,
+              32,
+              87,
+              101,
+              98,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              65,
+              110,
+              97,
+              32,
+              84,
+              111,
+              114,
+              114,
+              101,
+              115,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              66,
+              97,
+              115,
+              101,
+              115,
+              32,
+              100,
+              101,
+              32,
+              68,
+              97,
+              116,
+              111,
+              115,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              67,
+              97,
+              114,
+              108,
+              111,
+              115,
+              32,
+              82,
+              117,
+              105,
+              122,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              103,
+              114,
+              97,
+              109,
+              97,
+              99,
+              105,
+              195,
+              179,
+              110,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              77,
+              97,
+              114,
+              195,
+              173,
+              97,
+              32,
+              76,
+              195,
+              179,
+              112,
+              101,
+              122,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              102,
+              97,
+              108,
+              115,
+              101,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 19,
+          "responseSize": 221
+        },
+        "id": "6f184eec-80dd-4f13-816b-9920f33aee35",
+        "assertions": [
+          {
+            "assertion": "Responde 200 y contiene al menos tres cursos",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "75d89a06-37d1-4357-b933-ed46d8267766",
+          "length": 6,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "62e04b45-1b23-44a3-83e8-17e5b5292a84"
+        },
+        "item": {
+          "id": "d52cbdf0-1825-49d4-bee1-017c5baca295",
+          "name": "2. Obtener curso por ID",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a06ccddc-7561-4b4c-bf43-06e1442c5f53",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 con el curso solicitado', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().id).to.eql(1);",
+                  "});"
+                ],
+                "_lastExecutionId": "2b776fa2-ace4-4e03-b76e-0f1ed0212d4b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "900a7c67-d3d8-45b7-859c-32f2f28f81ea",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0a38a4d3-cdf4-4f73-af2d-88eaeb5c14ed",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:20 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              68,
+              101,
+              115,
+              97,
+              114,
+              114,
+              111,
+              108,
+              108,
+              111,
+              32,
+              87,
+              101,
+              98,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              65,
+              110,
+              97,
+              32,
+              84,
+              111,
+              114,
+              114,
+              101,
+              115,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 71
+        },
+        "id": "d52cbdf0-1825-49d4-bee1-017c5baca295",
+        "assertions": [
+          {
+            "assertion": "Responde 200 con el curso solicitado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d393e483-d079-485e-99c7-eadc10cbe0d4",
+          "length": 6,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "2673be76-4d48-49cc-a40e-5ff85bbb94da"
+        },
+        "item": {
+          "id": "dcdcf475-00da-446f-83f3-474c0c92685c",
+          "name": "3. Registrar un curso",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Desarrollo Web\",\n  \"docente\": \"Juan Perez\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4c9a2712-6f8f-47d0-b340-89c47779f7d6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201 y asigna un ID', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const curso = pm.response.json();",
+                  "    pm.expect(curso.id).to.be.a('number');",
+                  "    pm.expect(curso.nombre).to.eql('Desarrollo Web');",
+                  "    pm.collectionVariables.set('cursoCreadoId', curso.id);",
+                  "});"
+                ],
+                "_lastExecutionId": "ed56fdb4-afaa-471e-866f-bf5e1590ffe2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2100687e-104e-450b-bd16-6fa073edf08e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "77",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"nombre\": \"Desarrollo Web\",\n  \"docente\": \"Juan Perez\",\n  \"activo\": true\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "b5f0c97f-2aa7-4259-bdfa-79e024f50a4a",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:20 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            },
+            {
+              "key": "Location",
+              "value": "http://127.0.0.1:5082/api/Cursos/4"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              68,
+              101,
+              115,
+              97,
+              114,
+              114,
+              111,
+              108,
+              108,
+              111,
+              32,
+              87,
+              101,
+              98,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              74,
+              117,
+              97,
+              110,
+              32,
+              80,
+              101,
+              114,
+              101,
+              122,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 25,
+          "responseSize": 71
+        },
+        "id": "dcdcf475-00da-446f-83f3-474c0c92685c",
+        "assertions": [
+          {
+            "assertion": "Responde 201 y asigna un ID",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f38b1f8d-91c0-4713-8803-9751e9f152be",
+          "length": 6,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "611e5177-ced8-4514-a9fb-a28425ba30fe"
+        },
+        "item": {
+          "id": "09ad7e23-09fe-4f29-b47c-13df49479068",
+          "name": "4. Actualizar un curso",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Angular Avanzado\",\n  \"docente\": \"Maria Lopez\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "adef8b5d-bcbe-4dc9-b108-99ede43f51cc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 con los datos actualizados', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().nombre).to.eql('Angular Avanzado');",
+                  "});"
+                ],
+                "_lastExecutionId": "a114faa7-69dc-4e0a-ab38-16f8bc155c10"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9a1d8ec3-597f-4dfe-8133-b666ba398e58",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "91",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Angular Avanzado\",\n  \"docente\": \"Maria Lopez\",\n  \"activo\": true\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "c7264d9d-d65b-411f-b2ed-826a4854c038",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:20 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              34,
+              65,
+              110,
+              103,
+              117,
+              108,
+              97,
+              114,
+              32,
+              65,
+              118,
+              97,
+              110,
+              122,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              100,
+              111,
+              99,
+              101,
+              110,
+              116,
+              101,
+              34,
+              58,
+              34,
+              77,
+              97,
+              114,
+              105,
+              97,
+              32,
+              76,
+              111,
+              112,
+              101,
+              122,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 74
+        },
+        "id": "09ad7e23-09fe-4f29-b47c-13df49479068",
+        "assertions": [
+          {
+            "assertion": "Responde 200 con los datos actualizados",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "5188f716-0a4e-4d91-b442-5fce74f6742e",
+          "length": 6,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "46f1430b-7721-40dd-aba5-56239456ef06"
+        },
+        "item": {
+          "id": "429b2269-c4c4-4da0-8274-31e1821032d8",
+          "name": "5. Eliminar un curso",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "646d4a2f-0683-455e-8030-41726fd65b37",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204 sin contenido', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "_lastExecutionId": "b6ab791f-7b15-4f14-8e48-b73447bd2e93"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "89d79c3a-ccb8-4102-9ac5-96aaef5f1f19",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "14b0090f-1fa9-415e-aa37-d8d2d9daba78",
+          "status": "No Content",
+          "code": 204,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:20 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 0
+        },
+        "id": "429b2269-c4c4-4da0-8274-31e1821032d8",
+        "assertions": [
+          {
+            "assertion": "Responde 204 sin contenido",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4f556ed8-edce-49b1-afb3-2e019d1d0d72",
+          "length": 6,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "b30051c1-c934-4275-aff1-6a2eb1d300a6"
+        },
+        "item": {
+          "id": "af2d461e-f46a-474d-8486-c9d8facd553f",
+          "name": "6. Confirmar que el curso eliminado no existe",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cursos",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0b392c79-9fc6-4af4-a213-e0ed46360e6d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404 después de eliminar', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "_lastExecutionId": "5a442ee8-7c95-4ca9-a19f-33cd43598776"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5082",
+            "path": [
+              "api",
+              "cursos",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ae71a74a-b25e-4557-9462-1dd93b40fed3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9f98674b-6248-407d-aab0-516ec175f8e9",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 23:52:21 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Kestrel"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              116,
+              111,
+              111,
+              108,
+              115,
+              46,
+              105,
+              101,
+              116,
+              102,
+              46,
+              111,
+              114,
+              103,
+              47,
+              104,
+              116,
+              109,
+              108,
+              47,
+              114,
+              102,
+              99,
+              57,
+              49,
+              49,
+              48,
+              35,
+              115,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              45,
+              49,
+              53,
+              46,
+              53,
+              46,
+              53,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              52,
+              44,
+              34,
+              116,
+              114,
+              97,
+              99,
+              101,
+              73,
+              100,
+              34,
+              58,
+              34,
+              48,
+              48,
+              45,
+              48,
+              100,
+              48,
+              98,
+              56,
+              50,
+              57,
+              49,
+              57,
+              101,
+              56,
+              98,
+              48,
+              99,
+              48,
+              101,
+              55,
+              55,
+              55,
+              57,
+              51,
+              55,
+              98,
+              51,
+              56,
+              98,
+              51,
+              51,
+              53,
+              56,
+              99,
+              99,
+              45,
+              49,
+              55,
+              49,
+              49,
+              97,
+              98,
+              49,
+              57,
+              57,
+              56,
+              48,
+              50,
+              102,
+              50,
+              101,
+              100,
+              45,
+              48,
+              48,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 10,
+          "responseSize": 162
+        },
+        "id": "af2d461e-f46a-474d-8486-c9d8facd553f",
+        "assertions": [
+          {
+            "assertion": "Responde 404 después de eliminar",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 599
+    },
+    "failures": [],
+    "error": null
+  }
+}

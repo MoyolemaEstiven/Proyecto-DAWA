@@ -1,0 +1,37 @@
+@GestionCursosAPI_HostAddress = http://localhost:5080
+@CursoId = 1
+
+GET {{GestionCursosAPI_HostAddress}}/api/cursos
+Accept: application/json
+
+###
+
+GET {{GestionCursosAPI_HostAddress}}/api/cursos/{{CursoId}}
+Accept: application/json
+
+###
+
+POST {{GestionCursosAPI_HostAddress}}/api/cursos
+Content-Type: application/json
+
+{
+  "nombre": "Desarrollo Web",
+  "docente": "Juan Perez",
+  "activo": true
+}
+
+###
+
+PUT {{GestionCursosAPI_HostAddress}}/api/cursos/{{CursoId}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Angular Avanzado",
+  "docente": "Maria Lopez",
+  "activo": true
+}
+
+###
+
+DELETE {{GestionCursosAPI_HostAddress}}/api/cursos/{{CursoId}}
